@@ -30,6 +30,16 @@ app.post("/api/users", (req, res) => {
   return res.status(201).json(user);
 });
 
+app.delete("/api/users/:id", (req, res) => {
+  const index = users.findIndex((user) => user.id === req.params.id);
+  if (index === -1) {
+    return res.status(404).json({ error: "User not found." });
+  }
+
+  const [deletedUser] = users.splice(index, 1);
+  return res.json(deletedUser);
+});
+
 app.listen(port, () => {
   console.log(`User API listening on http://localhost:${port}`);
 });

@@ -202,6 +202,21 @@ td code {
   text-overflow: ellipsis;
 }
 
+.delete-button {
+  width: auto;
+  margin: 0;
+  padding: 7px 10px;
+  color: #b83b3b;
+  background: #fff1f1;
+  box-shadow: none;
+  font-size: 11px;
+}
+
+.delete-button:hover:not(:disabled) {
+  color: #fff;
+  background: #c84b4b;
+}
+
 .empty-state {
   display: flex;
   min-height: 190px;

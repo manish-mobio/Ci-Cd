@@ -1,0 +1,29 @@
+name: Deploy CICD
+
+on:
+ push:
+  branches:
+   - main
+
+jobs: 
+ validate:
+  runs-on: ubuntu-latest
+  
+  steps:
+    -name: Checkout code
+    uses: actions/checkout@v4
+    with:
+    fetch-depth: 0
+    
+    -name: Install dependencies Server
+    working-directory: ./server
+    run: npm install
+
+    -name: Install dependencies Client
+    working-directory: ./client
+    run: npm install
+
+    -name: Build Frontend
+    working-directory: ./client
+    run: npm run build
+
