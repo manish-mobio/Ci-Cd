@@ -9,6 +9,7 @@ export default function App() {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
+  const [deletingId, setDeletingId] = useState("");
 
   useEffect(() => {
     async function loadUsers() {
@@ -27,6 +28,30 @@ export default function App() {
 
     loadUsers();
   }, []);
+
+  async function handleDelete(userId) {
+    setError("");
+    setDeletingId(userId);
+
+    try {
+      const response = await fetch(`${API_URL}/api/users/${encodeURIComponent(userId)}`, {
+        method: "DELETE",
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Could not delete user.");
+      }
+
+      setUsers((currentUsers) =>
+        currentUsers.filter((user) => user.id !== userId),
+      );
+    } catch (requestError) {
+      setError(requestError.message || "Could not connect to the server.");
+    } finally {
+      setDeletingId("");
+    }
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -136,6 +161,7 @@ export default function App() {
                     <th scope="col">USER</th>
                     <th scope="col">AGE</th>
                     <th scope="col">ID</th>
+                    <th scope="col">ACTION</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -144,6 +170,16 @@ export default function App() {
                       <td><span className="avatar">{user.name.charAt(0).toUpperCase()}</span>{user.name}</td>
                       <td>{user.age}</td>
                       <td><code title={user.id}>{user.id}</code></td>
+                      <td>
+                        <button
+                          className="delete-button"
+                          type="button"
+                          onClick={() => handleDelete(user.id)}
+                          disabled={Boolean(deletingId)}
+                        >
+                          {deletingId === user.id ? "Deleting..." : "Delete"}
+                        </button>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
